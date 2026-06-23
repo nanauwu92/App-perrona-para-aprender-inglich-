@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link-Arcade: B1 English Connectors</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Retro Press Start 2P & Readability friendly Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for fallback icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'monospace'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        retro: {
+                            dark: '#0f111a',
+                            panel: '#1e2233',
+                            border: '#000000',
+                            cyan: '#00f0ff',
+                            pink: '#ff007f',
+                            yellow: '#ffdd53',
+                            green: '#39ff14',
+                            purple: '#9d4edd',
+                            textLight: '#f1f5f9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Retro Styling & Pixel art aesthetics */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0f111a;
+            color: #f1f5f9;
+        }
+
+        .heading-pixel {
+            font-family: 'Press Start 2P', monospace;
+            line-height: 1.6;
+        }
+
+        /* 8-bit Pixel Borders & Offsets */
+        .retro-border {
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .retro-border-sm {
+            border: 2px solid #000000;
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .retro-btn {
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+        }
+
+        .retro-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .retro-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .retro-btn-cyan {
+            background-color: #00f0ff;
+            color: #000000;
+        }
+        .retro-btn-pink {
+            background-color: #ff007f;
+            color: #ffffff;
+        }
+        .retro-btn-yellow {
+            background-color: #ffdd53;
+            color: #000000;
+        }
+        .retro-btn-green {
+            background-color: #39ff14;
+            color: #000000;
+        }
+        .retro-btn-purple {
+            background-color: #9d4edd;
+            color: #ffffff;
+        }
+        .retro-btn-gray {
+            background-color: #3b4261;
+            color: #ffffff;
+        }
+
+        /* Scanline Overlay for retro arcade feel */
+        .scanlines {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanlines::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Perspective Flipcard Effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Pixel Heart styling */
+        .pixel-heart {
+            background-color: currentColor;
+            display: inline-block;
+            height: 10px;
+            position: relative;
+            width: 10px;
+            transform: rotate(-45deg);
+        }
+        .pixel-heart::after, .pixel-heart::before {
+            content: '';
+            background-color: currentColor;
+            border-radius: 50%;
+            height: 10px;
+            position: absolute;
+            width: 10px;
+        }
+        .pixel-heart::before {
+            top: -5px;
+            left: 0;
+        }
+        .pixel-heart::after {
+            left: 5px;
+            top: 0;
+        }
+
+        /* Custom scrollbar for pixel aesthetic */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e2233;
+            border-left: 4px solid #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f0ff;
+            border: 3px solid #1e2233;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col scanlines selection:bg-retro-pink selection:text-white pb-10">
+
+    <!-- Top Retro Banner & Stats Bar -->
+    <header class="bg-retro-panel border-b-4 border-retro-border sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Title -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="bg-retro-pink text-white w-10 h-10 flex items-center justify-center retro-border-sm rounded-none">
+                    <span class="font-pixel text-xl">L</span>
+                </div>
+                <div>
+                    <h1 class="font-pixel text-base sm:text-lg tracking-tight text-retro-cyan flex items-center gap-2">
+                        LINK-ARCADE <span class="text-xs text-retro-pink animate-pulse">★ B1</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 font-semibold tracking-wider">Level up your English transitions!</p>
+                </div>
+            </div>
+
+            <!-- Global Accents, Streaks, and XP counters -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                
+                <!-- Pronunciation Accent Selector (Inclusive English Design) -->
+                <div class="bg-slate-900 border-2 border-black p-1 flex items-center space-x-1" title="Select Speech Accent">
+                    <span class="text-xs font-bold text-slate-400 px-1"><i class="fa-solid fa-earth-americas text-retro-cyan"></i> Accent:</span>
+                    <select id="speech-accent-select" class="bg-retro-panel text-xs text-retro-yellow focus:outline-none py-0.5 border-none cursor-pointer">
+                        <option value="en-US">🇺🇸 US English</option>
+                        <option value="en-GB">🇬🇧 UK English</option>
+                        <option value="en-AU">🇦🇺 AU English</option>
+                        <option value="en-IN">🇮🇳 IN English</option>
+                    </select>
+                </div>
+
+                <!-- Daily Streak Badge -->
+                <div class="flex items-center space-x-2 bg-retro-panel border-2 border-black px-3 py-1 text-retro-yellow" title="Daily Streak">
+                    <i class="fa-solid fa-fire text-retro-pink animate-bounce"></i>
+                    <span class="text-xs font-pixel" id="streak-counter">0 Days</span>
+                </div>
+
+                <!-- XP Points Dashboard -->
+                <div class="flex items-center space-x-2 bg-retro-panel border-2 border-black px-3 py-1 text-retro-green" title="Current Score / Experience Points">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span class="text-xs font-pixel" id="xp-counter">0 XP</span>
+                </div>
+
+                <!-- Active Character Avatar Display -->
+                <div class="flex items-center space-x-2 bg-retro-panel border-2 border-black pl-2 pr-3 py-0.5" id="header-avatar-container">
+                    <img id="current-avatar-img" src="https://placehold.co/40x40/00f0ff/000000?text=👾" class="w-7 h-7 border-2 border-black bg-retro-cyan" alt="Active Avatar">
+                    <span class="text-xs font-bold text-white hidden sm:inline" id="current-avatar-name">Player1</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Inclusive Education Notice -->
+    <div class="bg-retro-cyan text-black px-4 py-2 font-semibold text-center text-xs sm:text-sm border-b-4 border-black">
+        🌎 <span class="font-pixel text-[10px] sm:text-xs">GLOBAL LANGUAGE ALLIANCE:</span> English is spoken with many beautiful accents around the world! Explore options in our speech selector.
+    </div>
+
+    <!-- Main Content Container with Consistent Visual Limits -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 flex flex-col">
+        
+        <!-- Retro Segment Panel Workspace Switcher Navigation Buttons -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+            <button onclick="switchTab('home')" id="tab-btn-home" class="retro-btn retro-btn-cyan font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-house"></i> HOME
+            </button>
+            <button onclick="switchTab('flashcards')" id="tab-btn-flashcards" class="retro-btn retro-btn-gray font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-clone"></i> CARDS
+            </button>
+            <button onclick="switchTab('library')" id="tab-btn-library" class="retro-btn retro-btn-gray font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-database"></i> LIBRARY
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="retro-btn retro-btn-gray font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-gamepad"></i> QUIZ
+            </button>
+            <button onclick="switchTab('writing')" id="tab-btn-writing" class="retro-btn retro-btn-gray font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5 col-span-2 md:col-span-1">
+                <i class="fa-solid fa-feather-pointed"></i> WRITE
+            </button>
+        </div>
+
+        <!-- System Message Box (For alerts & achievements) -->
+        <div id="system-alert-box" class="hidden retro-border bg-slate-900 text-retro-yellow p-4 mb-6 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl font-pixel animate-pulse">✨</span>
+                <div>
+                    <h4 class="font-pixel text-[11px] text-white" id="alert-title">LEVEL UP CHALLENGE</h4>
+                    <p class="text-xs text-slate-300" id="alert-message">Completed task successfully! XP score has increased.</p>
+                </div>
+            </div>
+            <button onclick="closeAlert()" class="bg-black hover:bg-slate-800 text-white font-pixel text-[10px] py-1.5 px-3 retro-border-sm">OK</button>
+        </div>
+
+        <!-- PROGRESS BAR COMPONENT FOR ALL ACTIVE MODES -->
+        <div class="bg-retro-panel retro-border p-3 mb-6 flex flex-col gap-2">
+            <div class="flex justify-between items-center text-xs font-pixel">
+                <span class="text-retro-cyan" id="progress-bar-title">LINK-ARCADE ACTIVE PROGRESS</span>
+                <span class="text-retro-yellow" id="progress-bar-percentage">0%</span>
+            </div>
+            <div class="w-full bg-black h-6 border-2 border-white p-0.5 relative">
+                <div id="global-progress-slider" class="bg-retro-green h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- VIEW SECTION: HOME -->
+        <div id="view-home" class="space-y-6">
+            
+            <!-- Hero Retrogaming Cabinet Jumbotron -->
+            <div class="relative retro-border bg-gradient-to-br from-[#1b1c30] via-[#211536] to-retro-panel p-6 sm:p-10 text-center overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-36 h-36 bg-retro-cyan/10 rounded-full blur-2xl"></div>
+                
+                <h2 class="heading-pixel text-lg sm:text-2xl text-retro-yellow mb-4 animate-pulse">SELECT YOUR PLAYER & MASTER B1 ENGLISH CONNECTORS!</h2>
+                
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
+                    Welcome to the 8-bit Connector Arena. Improve your essay structure, IELTS writing scores, and fluent conversational skills. Connect logic cleanly to express unexpected ideas, sequences, or arguments!
+                </p>
+
+                <!-- Avatar Selector Workspace -->
+                <div class="bg-black/60 retro-border p-4 max-w-lg mx-auto mb-6">
+                    <h3 class="font-pixel text-[10px] text-retro-cyan mb-3 uppercase">Choose Your Pixel Sprite Avatar:</h3>
+                    <div class="grid grid-cols-4 gap-3" id="avatar-grid">
+                        <!-- Loaded via Javascript -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="switchTab('flashcards')" class="retro-btn retro-btn-cyan font-pixel text-xs py-3 px-6">
+                        <i class="fa-solid fa-gamepad"></i> START CODESHIP
+                    </button>
+                    <button onclick="switchTab('writing')" class="retro-btn retro-btn-pink font-pixel text-xs py-3 px-6">
+                        <i class="fa-solid fa-code"></i> CAMBRIDGE ARENA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cognitive Load Friendly Quick Facts Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Benefit 1 -->
+                <div class="bg-retro-panel retro-border p-5 text-center space-y-2">
+                    <div class="text-3xl">👾</div>
+                    <h3 class="font-pixel text-xs text-retro-cyan">8-BIT ARCADE VIBE</h3>
+                    <p class="text-xs text-slate-400">Gamified progress charts with immersive Web-synthesizer effects keep learning highly motivating and fun.</p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-retro-panel retro-border p-5 text-center space-y-2">
+                    <div class="text-3xl">📝</div>
+                    <h3 class="font-pixel text-xs text-retro-pink">CAMBRIDGE EVALUATION</h3>
+                    <p class="text-xs text-slate-400">Immediate, multi-point feedback engine analyzing punctuation, structural errors, coherence, and grammar logic.</p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-retro-panel retro-border p-5 text-center space-y-2">
+                    <div class="text-3xl">🗣️</div>
+                    <h3 class="font-pixel text-xs text-retro-yellow">MULTI-ACCENT SPEECH</h3>
+                    <p class="text-xs text-slate-400">Practice oral comprehension with US, UK, Australian, or Indian natural language synthesis engines.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW SECTION: FLASHCARDS -->
+        <div id="view-flashcards" class="hidden space-y-6">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="heading-pixel text-sm sm:text-base text-retro-cyan">FLASHCARD TRAINING CODESHIP</h2>
+                    <p class="text-xs text-slate-400">Flip the retro card to analyze meaning, young-adult real-world examples, and syntax warnings.</p>
+                </div>
+                
+                <!-- Category Select Slider filters -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterFlashcards('All')" class="fc-filter-btn px-3 py-1 bg-retro-cyan text-black font-pixel text-[9px] retro-border-sm">ALL</button>
+                    <button onclick="filterFlashcards('Contrast')" class="fc-filter-btn px-3 py-1 bg-retro-panel text-slate-400 font-pixel text-[9px] retro-border-sm">CONTRAST</button>
+                    <button onclick="filterFlashcards('Result')" class="fc-filter-btn px-3 py-1 bg-retro-panel text-slate-400 font-pixel text-[9px] retro-border-sm">RESULT</button>
+                    <button onclick="filterFlashcards('Condition')" class="fc-filter-btn px-3 py-1 bg-retro-panel text-slate-400 font-pixel text-[9px] retro-border-sm">CONDITIONS</button>
+                </div>
+            </div>
+
+            <!-- Realistic 3D Flipping Card Section -->
+            <div class="flex flex-col items-center justify-center py-6">
+                <div class="w-full max-w-lg perspective-1000">
+                    <div id="connector-flashcard" onclick="flipFlashcard()" class="relative w-full h-[380px] transform-style-3d transition-transform duration-500 cursor-pointer">
+                        
+                        <!-- CARD FRONT FACE -->
+                        <div class="absolute inset-0 w-full h-full bg-retro-panel border-4 border-black p-8 flex flex-col justify-between shadow-2xl backface-hidden">
+                            <div class="flex justify-between items-center">
+                                <span id="fc-front-tag" class="px-3 py-1 text-[10px] font-pixel bg-retro-purple text-white retro-border-sm">Contrast</span>
+                                <button onclick="triggerVoiceSynthesis(event)" class="w-10 h-10 bg-retro-panel border-2 border-black hover:bg-slate-800 text-retro-cyan flex items-center justify-center retro-border-sm" title="Listen Pronunciation">
+                                    <i class="fa-solid fa-volume-high text-sm"></i>
+                                </button>
+                            </div>
+
+                            <div class="text-center my-6">
+                                <h3 id="fc-front-word" class="heading-pixel text-2xl sm:text-3xl text-retro-yellow mb-2">however</h3>
+                                <div class="w-24 h-24 mx-auto my-3 flex items-center justify-center bg-black/40 border-2 border-black" id="fc-front-pixelart">
+                                    <!-- Dynamic pixelated graphic or emoji inside -->
+                                    <span class="text-4xl">🌓</span>
+                                </div>
+                                <p id="fc-front-definition" class="text-sm text-slate-200 px-2 mt-2 leading-relaxed">Introducing a statement that contrasts with something already said.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <span class="font-pixel text-[8px] sm:text-[9px] text-retro-cyan animate-pulse bg-black/60 py-2 px-4 border-2 border-black inline-block">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> TAP TO FLIP CARD
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- CARD BACK FACE -->
+                        <div class="absolute inset-0 w-full h-full bg-[#171a2b] border-4 border-black p-8 flex flex-col justify-between rotate-y-180 shadow-2xl backface-hidden">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-pixel text-retro-pink bg-black px-2 py-1 border-2 border-black"><i class="fa-solid fa-triangle-exclamation"></i> GRAMMAR RULE</span>
+                                <span class="text-[9px] font-pixel text-retro-cyan">REAL-WORLD PRACTICE</span>
+                            </div>
+
+                            <div class="space-y-4 my-auto">
+                                <div class="bg-black/50 p-3 border-2 border-black">
+                                    <div class="flex items-center space-x-2 text-retro-yellow font-bold text-xs mb-1">
+                                        <span>🚀 Example Scenario (Young Adult):</span>
+                                    </div>
+                                    <p id="fc-back-example" class="text-xs text-slate-200 italic leading-relaxed font-sans">"I practiced long hours for the esports tournament; however, the competition proved to be elite."</p>
+                                </div>
+                                <div class="bg-black/50 p-3 border-2 border-black">
+                                    <div class="flex items-center space-x-2 text-retro-cyan font-bold text-xs mb-1">
+                                        <span>⚡ Structure Rule:</span>
+                                    </div>
+                                    <p id="fc-back-rule" class="text-xs text-slate-300 leading-relaxed font-sans">Always put a comma immediately after "however" at the beginning of a sentence.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 border-2 border-black p-2 flex items-center space-x-2">
+                                <span class="text-lg">💡</span>
+                                <p class="text-[10px] text-slate-300 font-medium">Flip back to hear audio with the accent selection above.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CARD NAVIGATION CONTROLS -->
+                <div class="mt-8 flex items-center justify-between w-full max-w-lg">
+                    <button onclick="navigateFlashcard(-1)" class="retro-btn retro-btn-cyan w-12 h-12 flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    
+                    <button onclick="markConnectorAsMastered()" id="master-connector-btn" class="retro-btn retro-btn-green px-5 py-3 font-pixel text-[10px] flex items-center gap-2">
+                        <i class="fa-regular fa-star"></i> MARK AS STUDY
+                    </button>
+
+                    <button onclick="navigateFlashcard(1)" class="retro-btn retro-btn-cyan w-12 h-12 flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-right text-lg"></i>
+                    </button>
+                </div>
+
+                <div class="mt-4 text-xs font-pixel text-slate-400" id="flashcard-counter-indicator">
+                    CONNECTOR 1 OF 10
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW SECTION: CONNECTOR LIBRARY -->
+        <div id="view-library" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="heading-pixel text-sm sm:text-base text-retro-pink">THE ARCADE CONNECTOR LIBRARY</h2>
+                    <p class="text-xs text-slate-400">Search and navigate through all 10 core B1 connectors dynamically.</p>
+                </div>
+
+                <!-- Search Input with Retro Look -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="library-search-input" oninput="searchLibrary()" placeholder="Search connectors..." class="w-full bg-slate-900 border-4 border-black p-3 text-xs focus:outline-none focus:border-retro-pink placeholder-slate-500 rounded-none text-white font-pixel">
+                    <span class="absolute right-4 top-4 text-slate-500"><i class="fa-solid fa-magnifying-glass"></i></span>
+                </div>
+            </div>
+
+            <!-- Library Matrix Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="library-matrix-grid">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </div>
+
+        <!-- VIEW SECTION: ARCADE QUIZ QUEST -->
+        <div id="view-quiz" class="hidden space-y-6">
+            
+            <!-- Quiz Retro Cabinet Title Screen -->
+            <div class="bg-retro-panel retro-border p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="heading-pixel text-xs sm:text-sm text-retro-yellow">CONNECT-O-TRON ARENA QUIZ</h2>
+                    <p class="text-xs text-slate-400">Answer B1 multiple-choice questions correctly to gain highscore multipliers and XP rewards.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div class="bg-black p-2 border-2 border-slate-700 text-center">
+                        <span class="block text-[8px] font-pixel text-slate-500 uppercase">SCORE XP</span>
+                        <span id="quiz-points-added" class="text-xs font-pixel text-retro-green">+0 XP</span>
+                    </div>
+                    <div class="bg-black p-2 border-2 border-slate-700 text-center">
+                        <span class="block text-[8px] font-pixel text-slate-500 uppercase">TIMER LIMIT</span>
+                        <span id="quiz-timer-label" class="text-xs font-pixel text-retro-pink">30s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Main Game Screen Column -->
+            <div class="bg-black/40 retro-border p-6 space-y-6" id="quiz-playable-area">
+                
+                <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3">
+                    <span class="text-xs font-pixel text-retro-cyan" id="quiz-question-index-tag">STREAK LEVEL 1 OF 5</span>
+                    <span class="text-xs font-pixel text-retro-yellow" id="quiz-question-tag">B1 LEVEL</span>
+                </div>
+
+                <!-- Complete Sentence with Missing Slot Bracket -->
+                <div>
+                    <p id="quiz-question-sentence-text" class="text-sm sm:text-base md:text-lg leading-relaxed font-sans text-slate-100 bg-slate-900/60 p-4 retro-border-sm border-retro-cyan">
+                        "I saved money for my holiday to London; <span class="text-retro-yellow font-pixel underline decoration-double px-2">_____</span>, we couldn't buy train tickets."
+                    </p>
+                </div>
+
+                <!-- Interactive Retro Button Grid for Answers -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-answers-options-grid">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- Explanation / Interactive Feedback Card (Hidden until an option is picked) -->
+                <div id="quiz-instant-explanation-card" class="hidden retro-border p-4 space-y-2">
+                    <div class="flex items-center space-x-2">
+                        <span id="quiz-verdict-icon" class="text-xl"></span>
+                        <h4 id="quiz-verdict-heading" class="font-pixel text-[11px]"></h4>
+                    </div>
+                    <p id="quiz-verdict-text" class="text-xs leading-relaxed font-sans"></p>
+                    <button onclick="loadNextQuizQuestion()" class="retro-btn retro-btn-yellow font-pixel text-[10px] py-2 px-4 self-end flex items-center gap-1.5 mt-2">
+                        NEXT QUESTION <i class="fa-solid fa-circle-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Success Screen Card (After complete) -->
+            <div class="hidden bg-retro-panel retro-border p-8 text-center space-y-6" id="quiz-completion-card">
+                <div class="text-5xl animate-bounce">🏆</div>
+                <h3 class="heading-pixel text-sm sm:text-base text-retro-yellow">LEVEL UNLOCKED: CONNECTOR MASTERY</h3>
+                <p class="text-slate-300 text-sm max-w-md mx-auto">
+                    Awesome job! You finished the multiple-choice challenges and proved you understand standard B1 structural coherence.
+                </p>
+
+                <!-- Detailed Performance Score Board -->
+                <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto bg-slate-900 border-2 border-black p-4">
+                    <div>
+                        <span class="block text-[8px] font-pixel text-slate-500 uppercase">CORRECT</span>
+                        <span id="quiz-board-correct" class="text-base font-pixel text-retro-green">0</span>
+                    </div>
+                    <div>
+                        <span class="block text-[8px] font-pixel text-slate-500 uppercase">INCORRECT</span>
+                        <span id="quiz-board-incorrect" class="text-base font-pixel text-retro-pink">0</span>
+                    </div>
+                    <div>
+                        <span class="block text-[8px] font-pixel text-slate-500 uppercase">XP SCORE</span>
+                        <span id="quiz-board-xp" class="text-base font-pixel text-retro-yellow">+0</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="resetAndRestartQuiz()" class="retro-btn retro-btn-pink font-pixel text-xs py-2.5 px-5">
+                        RESTART CODESHIP <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                    </button>
+                    <button onclick="switchTab('writing')" class="retro-btn retro-btn-cyan font-pixel text-xs py-2.5 px-5">
+                        TEST WRITING <i class="fa-solid fa-pen-nib ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW SECTION: WRITING PRACTICE ARENA (CAMBRIDGE WRITE & IMPROVE STYLE) -->
+        <div id="view-writing" class="hidden space-y-6">
+            
+            <!-- Cambridge Styled Intro Block -->
+            <div class="bg-[#181b29] retro-border p-5 border-l-8 border-l-retro-pink">
+                <h2 class="heading-pixel text-xs sm:text-sm text-retro-pink">CAMBRIDGE EVALUATION SANDBOX</h2>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sans">
+                    Write your own customized sentence incorporating your selected connector below. Our diagnostic system operates similarly to <strong class="text-retro-yellow">Cambridge Write & Improve</strong>. We review your structure, grammar elements, vocabulary style, punctuation offsets, and clarity immediately.
+                </p>
+            </div>
+
+            <!-- Content Area split layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left configuration column -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-retro-panel retro-border p-4 space-y-3">
+                        <label class="block font-pixel text-[9px] text-retro-cyan uppercase">1. Target Connector:</label>
+                        <select id="writing-connector-selector" onchange="onWritingConnectorSelect()" class="w-full bg-slate-900 border-4 border-black p-3 text-xs focus:outline-none focus:border-retro-cyan rounded-none font-sans font-semibold text-white">
+                            <!-- Populated in JS -->
+                        </select>
+                    </div>
+
+                    <div class="bg-retro-panel retro-border p-4 space-y-2 text-xs">
+                        <h4 class="font-pixel text-[9px] text-retro-yellow uppercase"><i class="fa-solid fa-lightbulb"></i> GRAMMAR TIP & STRUCTURAL RULE:</h4>
+                        <p id="writing-connector-tip-text" class="text-slate-300 leading-relaxed font-sans">Select a connector to see structural rule requirements.</p>
+                    </div>
+
+                    <!-- Youth Theme Suggestion Card -->
+                    <div class="bg-retro-panel retro-border p-4 space-y-2 text-xs">
+                        <h4 class="font-pixel text-[9px] text-retro-pink uppercase"><i class="fa-solid fa-gamepad"></i> SUGGESTED TOPIC IDEAS:</h4>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-400 font-sans">
+                            <li>Esports tournament competition</li>
+                            <li>University study plans & coding projects</li>
+                            <li>Finding flatmates or saving money</li>
+                            <li>Streaming platforms or retro arcade music</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right editing column -->
+                <div class="lg:col-span-8 bg-retro-panel retro-border p-6 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="block font-pixel text-[9px] text-retro-cyan uppercase">2. Construct Your Sentence:</label>
+                        <span class="text-xs text-slate-400 font-pixel text-[8px]" id="writing-char-counter">0/300 CHARACTERS</span>
+                    </div>
+
+                    <!-- Custom Textarea with retro borders -->
+                    <textarea id="writing-text-input" oninput="updateWritingCharCount()" rows="5" class="w-full bg-slate-900 border-4 border-black p-4 text-sm focus:outline-none focus:border-retro-pink placeholder-slate-600 rounded-none text-slate-200 resize-none font-sans" placeholder="Type your sentence here... Example: Although I practiced coding every single day, building a full game was quite difficult."></textarea>
+
+                    <div class="flex items-center justify-between">
+                        <button onclick="clearWritingText()" class="retro-btn retro-btn-gray py-2 px-4 font-pixel text-[9px] flex items-center gap-1.5">
+                            CLEAR INPUT <i class="fa-solid fa-trash"></i>
+                        </button>
+                        
+                        <button onclick="evaluateWritingOutput()" class="retro-btn retro-btn-green py-2.5 px-5 font-pixel text-[10px] flex items-center gap-1.5">
+                            ANALYZE SENTENCE <i class="fa-solid fa-bolt animate-pulse"></i>
+                        </button>
+                    </div>
+
+                    <!-- CAMBRIDGE EVALUATION REPORT PANEL (HIDDEN BY DEFAULT) -->
+                    <div id="writing-report-panel" class="hidden bg-slate-900 retro-border p-6 space-y-5">
+                        
+                        <!-- Header with dynamic total score -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between border-b-2 border-black pb-4 gap-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl" id="report-grade-icon">⭐</span>
+                                <div>
+                                    <h3 class="font-pixel text-[11px] text-retro-yellow">EVALUATION REPORT</h3>
+                                    <p class="text-xs text-slate-400">Analysis modeled on Cambridge Writing Diagnostics</p>
+                                </div>
+                            </div>
+                            <div class="bg-black py-2 px-4 border-2 border-slate-700 text-center">
+                                <span class="block text-[8px] font-pixel text-slate-500 uppercase">OVERALL RATING</span>
+                                <span id="report-overall-score" class="text-base font-pixel text-retro-cyan">0 / 10</span>
+                            </div>
+                        </div>
+
+                        <!-- 5 Metric sliders/ratings -->
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="writing-metrics-grid">
+                            
+                            <!-- Metric 1 -->
+                            <div class="bg-retro-panel p-2 border border-black text-center">
+                                <span class="block text-[8px] font-pixel text-slate-400 uppercase mb-1">GRAMMAR</span>
+                                <span class="text-xs font-pixel text-retro-pink" id="metric-grammar">0/10</span>
+                            </div>
+
+                            <!-- Metric 2 -->
+                            <div class="bg-retro-panel p-2 border border-black text-center">
+                                <span class="block text-[8px] font-pixel text-slate-400 uppercase mb-1">VOCABULARY</span>
+                                <span class="text-xs font-pixel text-retro-cyan" id="metric-vocab">0/10</span>
+                            </div>
+
+                            <!-- Metric 3 -->
+                            <div class="bg-retro-panel p-2 border border-black text-center">
+                                <span class="block text-[8px] font-pixel text-slate-400 uppercase mb-1">CONNECTOR</span>
+                                <span class="text-xs font-pixel text-retro-yellow" id="metric-connector">0/10</span>
+                            </div>
+
+                            <!-- Metric 4 -->
+                            <div class="bg-retro-panel p-2 border border-black text-center">
+                                <span class="block text-[8px] font-pixel text-slate-400 uppercase mb-1">COHERENCE</span>
+                                <span class="text-xs font-pixel text-retro-green" id="metric-coherence">0/10</span>
+                            </div>
+
+                            <!-- Metric 5 -->
+                            <div class="bg-retro-panel p-2 border border-black text-center col-span-2 sm:col-span-1">
+                                <span class="block text-[8px] font-pixel text-slate-400 uppercase mb-1">CLARITY</span>
+                                <span class="text-xs font-pixel text-retro-purple" id="metric-clarity">0/10</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Cambridge Diagnostics feedback breakdown block -->
+                        <div class="space-y-3 bg-black/40 p-4 border-2 border-black rounded-none">
+                            <h4 class="font-pixel text-[9px] text-retro-cyan uppercase flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info"></i> Diagnostic Breakdown:
+                            </h4>
+                            <div id="report-text-feedback" class="space-y-2 text-xs leading-relaxed text-slate-200 font-sans">
+                                <!-- Written dynamically inside Javascript -->
+                            </div>
+                        </div>
+
+                        <!-- Suggested Improvement Version -->
+                        <div class="bg-black/60 p-4 border-2 border-retro-green rounded-none">
+                            <h4 class="font-pixel text-[9px] text-retro-green uppercase flex items-center gap-1.5 mb-1.5">
+                                <i class="fa-solid fa-circle-check"></i> PROPOSED REVISION (RECOMMENDED):
+                            </h4>
+                            <p id="report-proposed-revision" class="text-xs italic text-slate-100 font-sans leading-relaxed">
+                                "Example correct sentence will show up here."
+                            </p>
+                        </div>
+
+                        <!-- Bottom encouragement feedback tag -->
+                        <p id="report-encouragement-tag" class="text-xs font-semibold text-center text-retro-yellow font-pixel text-[9px] animate-pulse">
+                            Great attempt! Complete another sentence to keep your streak hot.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- App Footer section -->
+    <footer class="mt-auto border-t-4 border-black bg-retro-panel py-6 px-4 text-center">
+        <div class="max-w-6xl mx-auto space-y-3">
+            <div class="flex justify-center items-center space-x-2 text-retro-pink">
+                <span class="pixel-heart text-retro-pink animate-pulse"></span>
+                <span class="font-pixel text-[9px] text-slate-400">RETRO EDUCATION ENGINE</span>
+                <span class="pixel-heart text-retro-pink animate-pulse"></span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-slate-500 font-medium">
+                LINK-ARCADE &copy; 2026 &bull; An offline-first single-file application designed for high vocabulary absorption. Powered by the Web Speech API and Web Audio Synth engines.
+            </p>
+        </div>
+    </footer>
+
+    <!-- COMPREHENSIVE JAVASCRIPT LOGIC & SIMULATION ENGINE -->
+    <script>
+        // Core DB representing all content required
+        const CONNECTORS_DB = [
+            {
+                id: "however",
+                word: "however",
+                category: "Contrast",
+                definition: "Used to introduce a statement that contrasts with what was just said (like 'but').",
+                example: "I wanted to spend all my money on the new console release; however, I needed to save up for my university registration fees.",
+                rule: "Always use a semicolon before 'however' and a comma after it when linking two complete clauses, or start a new sentence with 'However' followed by a comma.",
+                suggestedRevision: "Use a semicolon before and a comma after 'however' to cleanly connect clauses.",
+                pixelArt: "🌓"
+            },
+            {
+                id: "although",
+                word: "although",
+                category: "Contrast",
+                definition: "Even though; despite the fact that.",
+                example: "Although she didn't have much experience with retro game design, she finished the entire Link-Arcade development project alone.",
+                rule: "Never place a comma immediately after 'although'. If it starts the sentence, separate the two clauses with a comma in the middle.",
+                suggestedRevision: "Ensure you separate the introductory clause with a comma without adding a comma right after 'although'.",
+                pixelArt: "🌫️"
+            },
+            {
+                id: "therefore",
+                word: "therefore",
+                category: "Result",
+                definition: "For that reason; as a logical consequence of something.",
+                example: "He missed the midnight flight to Dublin; therefore, he had to reschedule his entire job interview timeline.",
+                rule: "Similar to 'however'. It should be preceded by a semicolon or period, and followed immediately by a comma.",
+                suggestedRevision: "Remember to place a comma directly after 'therefore' to mark a logical result clause.",
+                pixelArt: "🎯"
+            },
+            {
+                id: "meanwhile",
+                word: "meanwhile",
+                category: "Time",
+                definition: "While something else is happening, or in the time between two events.",
+                example: "I was busy typing my computer programming assignment; meanwhile, my flatmate was preparing dinner.",
+                rule: "Used to introduce a simultaneous event. Start a new sentence with 'Meanwhile' followed directly by a comma.",
+                suggestedRevision: "Use a comma after 'meanwhile' to indicate a parallel timeline.",
+                pixelArt: "⏳"
+            },
+            {
+                id: "in_addition",
+                word: "in addition",
+                category: "Addition",
+                definition: "As an extra point; furthermore.",
+                example: "The retro university platform offers free coding licenses; in addition, they host weekly gaming hackathons.",
+                rule: "It is used at the beginning of a sentence or clause followed by a comma, to add related information.",
+                suggestedRevision: "Keep a comma after 'In addition' when starting a clause to organize your points clearly.",
+                pixelArt: "➕"
+            },
+            {
+                id: "because_of",
+                word: "because of",
+                category: "Result",
+                definition: "On account of; due to (followed by a noun or noun phrase).",
+                example: "Our group presentation on cybersecurity was postponed because of a major power outage in the science department.",
+                rule: "Never follow 'because of' directly with a complete verb clause. It must be followed by a noun phrase (e.g. 'because of the weather', NOT 'because of the weather was bad').",
+                suggestedRevision: "Always ensure 'because of' is followed strictly by a noun phrase, rather than a full subject-verb clause.",
+                pixelArt: "🌧️"
+            },
+            {
+                id: "as_a_result",
+                word: "as a result",
+                category: "Result",
+                definition: "Consequently; because of something that happened earlier.",
+                example: "She studied her English flashcards every morning; as a result, she passed her Cambridge examination with an outstanding score.",
+                rule: "Often placed at the beginning of the second sentence, followed immediately by a comma.",
+                suggestedRevision: "Make sure you include a comma directly after 'As a result' to show clear consequence.",
+                pixelArt: "🏆"
+            },
+            {
+                id: "unless",
+                word: "unless",
+                category: "Condition",
+                definition: "Except if (introducing the only circumstance in which something will not happen).",
+                example: "You cannot join the advanced programming class unless you complete the introductory logic module first.",
+                rule: "Do not place a comma immediately after 'unless'. 'Unless' already implies a negative condition, so avoid double negatives in the clause.",
+                suggestedRevision: "Ensure you do not use negative verbs in the 'unless' clause itself.",
+                pixelArt: "🔑"
+            },
+            {
+                id: "while",
+                word: "while",
+                category: "Time",
+                definition: "During the time that; at the same time as.",
+                example: "I like to listen to lo-fi video game soundtracks while I am preparing for my final examinations.",
+                rule: "Used to connect two activities happening at the same time. No comma is needed when 'while' is placed in the middle of a sentence.",
+                suggestedRevision: "Avoid using a comma before 'while' when it is connecting actions in the middle of a sentence.",
+                pixelArt: "🎧"
+            },
+            {
+                id: "for_example",
+                word: "for example",
+                category: "Addition",
+                definition: "Used to introduce something chosen as a typical case to explain or support.",
+                example: "There are many fun activities to reduce study anxiety; for example, you can practice yoga or play retro arcade games.",
+                rule: "Always isolate 'for example' with commas or write it at the start of a supportive sentence followed by a comma.",
+                suggestedRevision: "Ensure a comma always follows 'for example' when introducing representative instances.",
+                pixelArt: "💡"
+            }
+        ];
+
+        // Sprite Characters list representing diversity in global learning
+        const AVATARS_DB = [
+            { name: "Yuki", img: "https://placehold.co/80x80/00f0ff/000000?text=👾" },
+            { name: "Alex", img: "https://placehold.co/80x80/ff007f/ffffff?text=🕹️" },
+            { name: "Amara", img: "https://placehold.co/80x80/ffdd53/000000?text=👽" },
+            { name: "Sam", img: "https://placehold.co/80x80/39ff14/000000?text=🤖" }
+        ];
+
+        // Internal State tracking
+        let gameState = {
+            streak: 0,
+            xp: 0,
+            masteredConnectors: [],
+            selectedAvatar: AVATARS_DB[0],
+            currentFlashcardIndex: 0,
+            currentQuizQuestionIndex: 0,
+            quizScoreCorrect: 0,
+            quizScoreIncorrect: 0,
+            activeTab: 'home',
+            dailyQuestProgress: 0,
+            quizQuestionsList: []
+        };
+
+        // Retro Arcade Synthesizer using Web Audio API
+        const soundEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playClick() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.1);
+            },
+            playSuccess() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, this.ctx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, this.ctx.currentTime + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, this.ctx.currentTime + 0.16); // G5
+                osc.frequency.setValueAtTime(1046.50, this.ctx.currentTime + 0.24); // C6
+                gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.4);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.4);
+            },
+            playError() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, this.ctx.currentTime);
+                osc.frequency.setValueAtTime(130, this.ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.3);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.3);
+            }
+        };
+
+        // Initialize State on Load
+        window.onload = function() {
+            loadSavedProgress();
+            renderAvatarPicker();
+            updateUIComponents();
+            populateWritingConnectorSelector();
+            prepareQuizQuestions();
+            // Default select Yuki
+            selectAvatar(0);
+        };
+
+        function loadSavedProgress() {
+            const saved = localStorage.getItem('link_arcade_state');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    gameState.streak = parsed.streak || 0;
+                    gameState.xp = parsed.xp || 0;
+                    gameState.masteredConnectors = parsed.masteredConnectors || [];
+                    if (parsed.selectedAvatar) {
+                        gameState.selectedAvatar = parsed.selectedAvatar;
+                    }
+                } catch(e) {
+                    console.error("Local storage error parsing Link-Arcade state.");
+                }
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('link_arcade_state', JSON.stringify({
+                streak: gameState.streak,
+                xp: gameState.xp,
+                masteredConnectors: gameState.masteredConnectors,
+                selectedAvatar: gameState.selectedAvatar
+            }));
+            updateUIComponents();
+        }
+
+        function updateUIComponents() {
+            document.getElementById('xp-counter').innerText = `${gameState.xp} XP`;
+            document.getElementById('streak-counter').innerText = `${gameState.streak} Days`;
+            document.getElementById('current-avatar-img').src = gameState.selectedAvatar.img;
+            document.getElementById('current-avatar-name').innerText = gameState.selectedAvatar.name;
+            
+            // Sync overall master progress bar calculation
+            const totalElements = CONNECTORS_DB.length;
+            const masteredCount = gameState.masteredConnectors.length;
+            const percent = Math.round((masteredCount / totalElements) * 100);
+            
+            document.getElementById('progress-bar-percentage').innerText = `${percent}% DONE`;
+            document.getElementById('global-progress-slider').style.width = `${percent}%`;
+        }
+
+        // Navigation / Tab Switcher Routine
+        function switchTab(tabId) {
+            soundEngine.playClick();
+            
+            // Hide all views
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-flashcards').classList.add('hidden');
+            document.getElementById('view-library').classList.add('hidden');
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-writing').classList.add('hidden');
+            
+            // Restore grey styles on buttons
+            const navButtons = ['home', 'flashcards', 'library', 'quiz', 'writing'];
+            navButtons.forEach(b => {
+                const el = document.getElementById(`tab-btn-${b}`);
+                if (el) {
+                    el.className = "retro-btn retro-btn-gray font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5";
+                }
+            });
+
+            // Display active view
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            
+            // Set active highlight color button
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                let colorClass = "retro-btn-cyan";
+                if (tabId === 'library') colorClass = "retro-btn-pink";
+                if (tabId === 'quiz') colorClass = "retro-btn-yellow";
+                if (tabId === 'writing') colorClass = "retro-btn-green";
+                activeBtn.className = `retro-btn ${colorClass} font-pixel text-[10px] py-3 text-center flex items-center justify-center gap-1.5`;
+            }
+
+            gameState.activeTab = tabId;
+
+            // Trigger internal page structures
+            if (tabId === 'flashcards') {
+                renderFlashcard();
+                document.getElementById('progress-bar-title').innerText = "FLASHCARD STUDY PROGRESS";
+            } else if (tabId === 'library') {
+                renderLibraryMatrix();
+                document.getElementById('progress-bar-title').innerText = "LIBRARY EXPLORATION RATIO";
+            } else if (tabId === 'quiz') {
+                resetAndRestartQuiz();
+                document.getElementById('progress-bar-title').innerText = "ARCADE CHIP STREAK METRIC";
+            } else if (tabId === 'writing') {
+                onWritingConnectorSelect();
+                document.getElementById('progress-bar-title').innerText = "CAMBRIDGE ASSESSMENT SCOREBOARD";
+            } else {
+                document.getElementById('progress-bar-title').innerText = "LINK-ARCADE ACTIVE PROGRESS";
+            }
+            updateUIComponents();
+        }
+
+        // Populate Avatars Select Grid
+        function renderAvatarPicker() {
+            const grid = document.getElementById('avatar-grid');
+            grid.innerHTML = "";
+            AVATARS_DB.forEach((av, idx) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "p-2 bg-slate-900 border-2 border-black hover:border-retro-cyan flex flex-col items-center gap-1.5 relative select-none";
+                btn.onclick = () => selectAvatar(idx);
+                btn.innerHTML = `
+                    <img src="${av.img}" class="w-10 h-10 border-2 border-black bg-retro-panel" alt="${av.name}">
+                    <span class="text-[8px] font-pixel text-slate-300 block">${av.name}</span>
+                    <div class="absolute top-1 right-1 w-2.5 h-2.5 border border-black bg-slate-800" id="avatar-dot-${idx}"></div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectAvatar(index) {
+            soundEngine.playClick();
+            gameState.selectedAvatar = AVATARS_DB[index];
+            
+            // Clean selection dots
+            AVATARS_DB.forEach((av, idx) => {
+                const dot = document.getElementById(`avatar-dot-${idx}`);
+                if (dot) {
+                    dot.className = "absolute top-1 right-1 w-2.5 h-2.5 border border-black bg-slate-800";
+                }
+            });
+
+            const activeDot = document.getElementById(`avatar-dot-${index}`);
+            if (activeDot) {
+                activeDot.className = "absolute top-1 right-1 w-2.5 h-2.5 border border-black bg-retro-green animate-pulse";
+            }
+
+            saveProgress();
+        }
+
+        // Alert message triggers
+        function triggerSystemAlert(title, message, isSuccess = true) {
+            const box = document.getElementById('system-alert-box');
+            document.getElementById('alert-title').innerText = title.toUpperCase();
+            document.getElementById('alert-message').innerText = message;
+            box.classList.remove('hidden');
+            
+            if (isSuccess) {
+                soundEngine.playSuccess();
+                box.className = "retro-border bg-slate-900 text-retro-yellow p-4 mb-6 flex items-center justify-between border-l-8 border-l-retro-green";
+            } else {
+                soundEngine.playError();
+                box.className = "retro-border bg-slate-900 text-retro-pink p-4 mb-6 flex items-center justify-between border-l-8 border-l-retro-pink";
+            }
+        }
+
+        function closeAlert() {
+            document.getElementById('system-alert-box').classList.add('hidden');
+        }
+
+        // Pronunciation Speech Engine using Web Speech synthesis API
+        function triggerVoiceSynthesis(event) {
+            if (event) event.stopPropagation(); // Avoid turning flashcard over accidentally
+            
+            // Fixed: Now reads directly from the active flashcard deck instead of raw database index mismatch
+            const textToPronounce = activeFlashcardDeck[gameState.currentFlashcardIndex].word;
+            const chosenAccent = document.getElementById('speech-accent-select').value;
+            
+            if ('speechSynthesis' in window) {
+                // Cancel active speeches first
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(textToPronounce);
+                utterance.lang = chosenAccent;
+                utterance.rate = 0.85; // Slightly slower speed for optimal cognitive processing
+                
+                // Try selecting matching voice on user device
+                const voices = window.speechSynthesis.getVoices();
+                const matchedVoice = voices.find(v => v.lang.startsWith(chosenAccent));
+                if (matchedVoice) {
+                    utterance.voice = matchedVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                triggerSystemAlert("Hardware Error", "Speech Synthesis is unsupported in this browser sandbox environment.", false);
+            }
+        }
+
+        // Active Flashcard states
+        let isFlashcardFlipped = false;
+        let activeFlashcardCategory = "All";
+        let activeFlashcardDeck = [...CONNECTORS_DB];
+
+        function renderFlashcard() {
+            if (activeFlashcardDeck.length === 0) {
+                return;
+            }
+            
+            const cardObj = activeFlashcardDeck[gameState.currentFlashcardIndex];
+            
+            // Populate front Face elements
+            document.getElementById('fc-front-word').innerText = cardObj.word;
+            document.getElementById('fc-front-tag').innerText = cardObj.category;
+            document.getElementById('fc-front-definition').innerText = cardObj.definition;
+            document.getElementById('fc-front-pixelart').innerHTML = `<span class="text-4xl">${cardObj.pixelArt}</span>`;
+            
+            // Populate back Face elements
+            document.getElementById('fc-back-example').innerText = `"${cardObj.example}"`;
+            document.getElementById('fc-back-rule').innerText = cardObj.rule;
+            
+            // Change color tags according to Category
+            const frontTag = document.getElementById('fc-front-tag');
+            if (cardObj.category === "Contrast") {
+                frontTag.className = "px-3 py-1 text-[10px] font-pixel bg-retro-pink text-white retro-border-sm";
+            } else if (cardObj.category === "Result") {
+                frontTag.className = "px-3 py-1 text-[10px] font-pixel bg-retro-yellow text-black retro-border-sm";
+            } else if (cardObj.category === "Condition") {
+                frontTag.className = "px-3 py-1 text-[10px] font-pixel bg-retro-green text-black retro-border-sm";
+            } else {
+                frontTag.className = "px-3 py-1 text-[10px] font-pixel bg-retro-purple text-white retro-border-sm";
+            }
+
+            // Sync index indicators
+            document.getElementById('flashcard-counter-indicator').innerText = `CONNECTOR ${gameState.currentFlashcardIndex + 1} OF ${activeFlashcardDeck.length}`;
+
+            // Sync master indicator status
+            const masterBtn = document.getElementById('master-connector-btn');
+            if (gameState.masteredConnectors.includes(cardObj.id)) {
+                masterBtn.className = "retro-btn retro-btn-gray text-retro-green px-5 py-3 font-pixel text-[10px] flex items-center gap-2";
+                masterBtn.innerHTML = `<i class="fa-solid fa-square-check"></i> STUDIED`;
+            } else {
+                masterBtn.className = "retro-btn retro-btn-green px-5 py-3 font-pixel text-[10px] flex items-center gap-2";
+                masterBtn.innerHTML = `<i class="fa-regular fa-star"></i> MARK AS STUDY`;
+            }
+
+            // Flip back to front
+            const card = document.getElementById('connector-flashcard');
+            card.classList.remove('rotate-y-180');
+            isFlashcardFlipped = false;
+        }
+
+        function flipFlashcard() {
+            soundEngine.playClick();
+            const card = document.getElementById('connector-flashcard');
+            if (isFlashcardFlipped) {
+                card.classList.remove('rotate-y-180');
+                isFlashcardFlipped = false;
+            } else {
+                card.classList.add('rotate-y-180');
+                isFlashcardFlipped = true;
+            }
+        }
+
+        function navigateFlashcard(direction) {
+            gameState.currentFlashcardIndex = (gameState.currentFlashcardIndex + direction + activeFlashcardDeck.length) % activeFlashcardDeck.length;
+            renderFlashcard();
+        }
+
+        function filterFlashcards(category) {
+            soundEngine.playClick();
+            activeFlashcardCategory = category;
+            
+            // Adjust buttons active styling
+            const filterBtns = document.querySelectorAll('.fc-filter-btn');
+            filterBtns.forEach(btn => {
+                if (btn.innerText === category.toUpperCase() || (category === "Condition" && btn.innerText === "CONDITIONS")) {
+                    btn.className = "fc-filter-btn px-3 py-1 bg-retro-cyan text-black font-pixel text-[9px] retro-border-sm";
+                } else {
+                    btn.className = "fc-filter-btn px-3 py-1 bg-retro-panel text-slate-400 font-pixel text-[9px] retro-border-sm";
+                }
+            });
+
+            if (category === "All") {
+                activeFlashcardDeck = [...CONNECTORS_DB];
+            } else {
+                activeFlashcardDeck = CONNECTORS_DB.filter(c => c.category === category);
+            }
+
+            gameState.currentFlashcardIndex = 0;
+            renderFlashcard();
+        }
+
+        function markConnectorAsMastered() {
+            const currentItem = activeFlashcardDeck[gameState.currentFlashcardIndex];
+            if (!gameState.masteredConnectors.includes(currentItem.id)) {
+                gameState.masteredConnectors.push(currentItem.id);
+                // Add streak boost XP
+                gameState.xp += 10;
+                if (gameState.streak === 0) gameState.streak = 1;
+                triggerSystemAlert("CHIP UNLOCKED", `Mastered "${currentItem.word}" connector successfully! +10 XP awarded.`, true);
+            } else {
+                // Toggle study removal
+                gameState.masteredConnectors = gameState.masteredConnectors.filter(id => id !== currentItem.id);
+                triggerSystemAlert("CHIP DESELECTED", `"${currentItem.word}" connector removed from your studied deck.`, false);
+            }
+            saveProgress();
+            renderFlashcard();
+        }
+
+        // Render Connector Library Matrix layout
+        function renderLibraryMatrix() {
+            const grid = document.getElementById('library-matrix-grid');
+            grid.innerHTML = "";
+
+            const query = document.getElementById('library-search-input').value.toLowerCase().trim();
+            const items = CONNECTORS_DB.filter(c => c.word.toLowerCase().includes(query) || c.definition.toLowerCase().includes(query));
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 text-slate-500 bg-[#121422] retro-border">
+                        <span class="text-4xl block mb-2">🛸</span>
+                        <p class="font-pixel text-[10px]">No matches found in database modules.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+                const isMastered = gameState.masteredConnectors.includes(item.id);
+                const card = document.createElement('div');
+                card.className = "bg-retro-panel retro-border p-5 space-y-3 relative overflow-hidden flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-pixel text-[10px] text-retro-cyan px-2 py-1 bg-black/60 border border-slate-700">${item.category.toUpperCase()}</span>
+                            ${isMastered ? '<span class="text-retro-green font-pixel text-[8px] animate-pulse">★ MASTERED</span>' : ''}
+                        </div>
+                        <h3 class="heading-pixel text-sm text-retro-yellow flex items-center gap-2">
+                            <span>${item.pixelArt}</span> ${item.word}
+                        </h3>
+                        <p class="text-xs text-slate-300 font-sans leading-relaxed">${item.definition}</p>
+                    </div>
+                    
+                    <div class="bg-black/50 p-3 border border-black space-y-1">
+                        <span class="block text-[8px] font-pixel text-retro-pink">CODE CONTEXT SENTENCE:</span>
+                        <p class="text-[11px] italic text-slate-300 leading-relaxed font-sans font-medium">"${item.example}"</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function searchLibrary() {
+            renderLibraryMatrix();
+        }
+
+        // Dynamic Question Database for Arcade quiz
+        const QUIZ_QUESTIONS_RAW = [
+            {
+                sentence: "We wanted to stream our retro speedrun on Twitch; ______, the university servers were offline for maintenance.",
+                options: ["however", "because of", "unless", "meanwhile"],
+                correct: "however",
+                explanation: "We use 'however' to show contrast. Notice the semicolon before and the comma directly after."
+            },
+            {
+                sentence: "______ she stayed up until 3:00 AM studying Python code, she still completed her English presentation perfectly.",
+                options: ["Although", "Therefore", "Unless", "While"],
+                correct: "Although",
+                explanation: "'Although' is perfect here because it introduces an obstacle that did not stop the main action."
+            },
+            {
+                sentence: "He lost his apartment keys in the computer laboratory; ______, he had to sleep on his cousin's sofa.",
+                options: ["therefore", "for example", "although", "unless"],
+                correct: "therefore",
+                explanation: "'Therefore' connects an action cleanly to its logical consequence. Notice the punctuation format matching."
+            },
+            {
+                sentence: "The match was canceled ______ the heavy rainstorms over the local esports tournament stadium.",
+                options: ["because of", "while", "as a result", "meanwhile"],
+                correct: "because of",
+                explanation: "'Because of' correctly precedes a noun phrase ('the heavy rainstorms') to explain the cause."
+            },
+            {
+                sentence: "Our computer club couldn't participate in the global game jam ______ we received permission from the Dean.",
+                options: ["unless", "although", "while", "for example"],
+                correct: "unless",
+                explanation: "'Unless' introduces the negative condition: 'except if we received permission'."
+            },
+            {
+                sentence: "I love to listen to nostalgic retro synthwave tracks ______ I am rewriting my history essay drafts.",
+                options: ["while", "unless", "therefore", "because of"],
+                correct: "while",
+                explanation: "'While' shows two activities happening at the identical moment smoothly."
+            },
+            {
+                sentence: "They organized a complete collection of classic software; ______, they started hosting free arcade tournaments.",
+                options: ["in addition", "unless", "although", "while"],
+                correct: "in addition",
+                explanation: "'In addition' starts a clause adding more supportive, progressive ideas."
+            },
+            {
+                sentence: "Our website traffic spiked during the summer sales; ______, our servers crashed twice because of the load.",
+                options: ["as a result", "unless", "although", "meanwhile"],
+                correct: "as a result",
+                explanation: "'As a result' indicates the logical direct consequence of the sudden traffic spike."
+            },
+            {
+                sentence: "There are countless ways to train your vocabulary; ______, you can use interactive cards or write real scenarios.",
+                options: ["for example", "unless", "because of", "meanwhile"],
+                correct: "for example",
+                explanation: "'For example' introduces representative instances of a general statement."
+            },
+            {
+                sentence: "My roommate was playing retro video games on the console; ______, I was struggling with my physics formulas.",
+                options: ["meanwhile", "although", "unless", "because of"],
+                correct: "meanwhile",
+                explanation: "'Meanwhile' introduces parallel simultaneous events happening in different spheres."
+            }
+        ];
+
+        let activeQuizInterval = null;
+        let quizSecondsLeft = 30;
+        let canInteractWithQuiz = true;
+
+        function prepareQuizQuestions() {
+            // Shuffle and pick 5 random questions
+            gameState.quizQuestionsList = shuffleArray([...QUIZ_QUESTIONS_RAW]).slice(0, 5);
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function resetAndRestartQuiz() {
+            clearInterval(activeQuizInterval);
+            prepareQuizQuestions();
+            gameState.currentQuizQuestionIndex = 0;
+            gameState.quizScoreCorrect = 0;
+            gameState.quizScoreIncorrect = 0;
+            canInteractWithQuiz = true;
+
+            document.getElementById('quiz-playable-area').classList.remove('hidden');
+            document.getElementById('quiz-completion-card').classList.add('hidden');
+            document.getElementById('quiz-points-added').innerText = "+0 XP";
+
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            if (gameState.currentQuizQuestionIndex >= gameState.quizQuestionsList.length) {
+                finishQuizArcade();
+                return;
+            }
+
+            canInteractWithQuiz = true;
+            const currentQ = gameState.quizQuestionsList[gameState.currentQuizQuestionIndex];
+            
+            // Clean explanation panel
+            document.getElementById('quiz-instant-explanation-card').classList.add('hidden');
+
+            // Set tags
+            document.getElementById('quiz-question-index-tag').innerText = `STREAK LEVEL ${gameState.currentQuizQuestionIndex + 1} OF ${gameState.quizQuestionsList.length}`;
+            
+            // Load sentence slot
+            document.getElementById('quiz-question-sentence-text').innerHTML = `
+                "${currentQ.sentence.replace('______', '<span class="text-retro-yellow font-pixel underline decoration-dotted px-2 animate-pulse">[_____]</span>')}"
+            `;
+
+            // Load button choices
+            const optionsGrid = document.getElementById('quiz-answers-options-grid');
+            optionsGrid.innerHTML = "";
+
+            currentQ.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "retro-btn bg-slate-900 text-white font-pixel text-left p-4 text-[10px] flex items-center justify-between";
+                btn.onclick = () => selectQuizOption(opt, btn);
+                btn.innerHTML = `
+                    <span>${idx + 1}. ${opt.toUpperCase()}</span>
+                    <span class="text-slate-600 font-pixel text-[8px]">[SELECT]</span>
+                `;
+                optionsGrid.appendChild(btn);
+            });
+
+            // Start countdown timer limit
+            clearInterval(activeQuizInterval);
+            quizSecondsLeft = 25;
+            document.getElementById('quiz-timer-label').innerText = `${quizSecondsLeft}s`;
+            document.getElementById('quiz-timer-label').className = "text-xs font-pixel text-retro-yellow";
+
+            activeQuizInterval = setInterval(() => {
+                quizSecondsLeft--;
+                if (quizSecondsLeft <= 0) {
+                    clearInterval(activeQuizInterval);
+                    document.getElementById('quiz-timer-label').innerText = "TIME OUT";
+                    document.getElementById('quiz-timer-label').className = "text-xs font-pixel text-retro-pink animate-pulse";
+                    timeOutQuizFailure();
+                } else {
+                    document.getElementById('quiz-timer-label').innerText = `${quizSecondsLeft}s`;
+                    if (quizSecondsLeft <= 5) {
+                        document.getElementById('quiz-timer-label').className = "text-xs font-pixel text-retro-pink animate-pulse";
+                    }
+                }
+            }, 1000);
+        }
+
+        function selectQuizOption(selectedVal, optionButton) {
+            if (!canInteractWithQuiz) return;
+            canInteractWithQuiz = false;
+            clearInterval(activeQuizInterval);
+
+            const currentQ = gameState.quizQuestionsList[gameState.currentQuizQuestionIndex];
+            const isCorrect = (selectedVal === currentQ.correct);
+
+            // Replace missing slot
+            document.getElementById('quiz-question-sentence-text').innerHTML = `
+                "${currentQ.sentence.replace('______', `<span class="text-retro-green bg-black px-2 border border-black">${currentQ.correct}</span>`)}"
+            `;
+
+            const expPanel = document.getElementById('quiz-instant-explanation-card');
+            const expIcon = document.getElementById('quiz-verdict-icon');
+            const expHeading = document.getElementById('quiz-verdict-heading');
+            const expDesc = document.getElementById('quiz-verdict-text');
+
+            expPanel.classList.remove('hidden');
+
+            if (isCorrect) {
+                soundEngine.playSuccess();
+                gameState.quizScoreCorrect++;
+                gameState.xp += 15;
+                
+                optionButton.className = "retro-btn bg-emerald-950 text-retro-green border-2 border-retro-green font-pixel text-left p-4 text-[10px] flex items-center justify-between";
+                optionButton.querySelector('span:last-child').innerText = "[CORRECT]";
+                
+                expPanel.className = "retro-border bg-slate-900 border-retro-green p-4 space-y-2 text-retro-green border-l-8 border-l-retro-green";
+                expIcon.innerHTML = "🎯";
+                expHeading.innerText = "CHIP STREAK INCREASED! +15 XP";
+                expDesc.innerHTML = `<strong class="text-white">Awesome Job!</strong> ${currentQ.explanation}`;
+            } else {
+                soundEngine.playError();
+                gameState.quizScoreIncorrect++;
+                
+                optionButton.className = "retro-btn bg-rose-950 text-retro-pink border-2 border-retro-pink font-pixel text-left p-4 text-[10px] flex items-center justify-between";
+                optionButton.querySelector('span:last-child').innerText = "[FAILED]";
+                
+                expPanel.className = "retro-border bg-slate-900 border-retro-pink p-4 space-y-2 text-retro-pink border-l-8 border-l-retro-pink";
+                expIcon.innerHTML = "👾";
+                expHeading.innerText = "ARCADE DAMAGE DETECTED";
+                expDesc.innerHTML = `<strong class="text-white">Oops!</strong> ${currentQ.explanation}`;
+            }
+
+            document.getElementById('quiz-points-added').innerText = `+${gameState.quizScoreCorrect * 15} XP`;
+            saveProgress();
+        }
+
+        function timeOutQuizFailure() {
+            if (!canInteractWithQuiz) return;
+            canInteractWithQuiz = false;
+            
+            gameState.quizScoreIncorrect++;
+            soundEngine.playError();
+
+            const currentQ = gameState.quizQuestionsList[gameState.currentQuizQuestionIndex];
+            
+            const expPanel = document.getElementById('quiz-instant-explanation-card');
+            expPanel.classList.remove('hidden');
+            expPanel.className = "retro-border bg-slate-900 border-retro-pink p-4 space-y-2 text-retro-pink border-l-8 border-l-retro-pink";
+            
+            document.getElementById('quiz-verdict-icon').innerHTML = "⌛";
+            document.getElementById('quiz-verdict-heading').innerText = "TIME RAN OUT!";
+            document.getElementById('quiz-verdict-text').innerText = `The correct matching slot was "${currentQ.correct}". ${currentQ.explanation}`;
+        }
+
+        function loadNextQuizQuestion() {
+            gameState.currentQuizQuestionIndex++;
+            loadQuizQuestion();
+        }
+
+        function finishQuizArcade() {
+            document.getElementById('quiz-playable-area').classList.add('hidden');
+            document.getElementById('quiz-completion-card').classList.remove('hidden');
+
+            // Populate scores
+            document.getElementById('quiz-board-correct').innerText = gameState.quizScoreCorrect;
+            document.getElementById('quiz-board-incorrect').innerText = gameState.quizScoreIncorrect;
+            
+            const xpWon = gameState.quizScoreCorrect * 15;
+            document.getElementById('quiz-board-xp').innerText = `+${xpWon}`;
+
+            if (gameState.quizScoreCorrect === gameState.quizQuestionsList.length) {
+                soundEngine.playSuccess();
+                gameState.streak++;
+                triggerSystemAlert("FLAWLESS VICTORY", "You completed the arcade with a perfect record! Streak has been increased.", true);
+            }
+            saveProgress();
+        }
+
+        // Writing Practice logic setup
+        function populateWritingConnectorSelector() {
+            const selector = document.getElementById('writing-connector-selector');
+            selector.innerHTML = "";
+            
+            CONNECTORS_DB.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.innerText = c.word.toUpperCase();
+                selector.appendChild(opt);
+            });
+        }
+
+        function onWritingConnectorSelect() {
+            const chosenId = document.getElementById('writing-connector-selector').value;
+            const item = CONNECTORS_DB.find(c => c.id === chosenId);
+            if (item) {
+                document.getElementById('writing-connector-tip-text').innerHTML = `
+                    <strong>Rule format:</strong> ${item.rule}
+                `;
+            }
+        }
+
+        function updateWritingCharCount() {
+            const text = document.getElementById('writing-text-input').value;
+            document.getElementById('writing-char-counter').innerText = `${text.length}/300 CHARACTERS`;
+        }
+
+        function clearWritingText() {
+            soundEngine.playClick();
+            document.getElementById('writing-text-input').value = "";
+            document.getElementById('writing-report-panel').classList.add('hidden');
+            updateWritingCharCount();
+        }
+
+        // Write & Improve Style Diagnostic Engine
+        function evaluateWritingOutput() {
+            const text = document.getElementById('writing-text-input').value.trim();
+            const chosenId = document.getElementById('writing-connector-selector').value;
+            const targetObj = CONNECTORS_DB.find(c => c.id === chosenId);
+
+            if (text.length < 10) {
+                triggerSystemAlert("Syntax length short", "Please write a complete B1 scenario sentence (at least 10 characters long) to run our diagnostic engine.", false);
+                return;
+            }
+
+            soundEngine.playSuccess();
+            const panel = document.getElementById('writing-report-panel');
+            panel.classList.remove('hidden');
+
+            const lowerText = text.toLowerCase();
+            const lowerConnector = targetObj.word.toLowerCase();
+            const hasConnector = lowerText.includes(lowerConnector);
+
+            let grammarScore = 10;
+            let vocabScore = 10;
+            let connectorScore = 10;
+            let coherenceScore = 10;
+            let clarityScore = 10;
+
+            let diagnosticBullets = [];
+            let revisionText = "";
+
+            // Cambridge style encouraging check
+            diagnosticBullets.push(`✨ <strong>Great effort!</strong> Your sentence represents a fantastic step towards B1 proficiency in written cohesion.`);
+
+            // 1. Check connector presence
+            if (!hasConnector) {
+                connectorScore = 2;
+                coherenceScore = 3;
+                diagnosticBullets.push(`❌ <strong class="text-retro-pink">Connector Missing:</strong> We could not detect the selected connector "${targetObj.word}" in your text. Make sure you use the exact word or phrase.`);
+            } else {
+                diagnosticBullets.push(`✅ <strong class="text-retro-green">Connector usage detected:</strong> Excellent! You successfully integrated the connector phrase "${targetObj.word}" into your statement.`);
+            }
+
+            // 2. Connector specific structural logic check
+            if (hasConnector) {
+                if (targetObj.id === "however" || targetObj.id === "therefore") {
+                    const correctlyFormatted = lowerText.includes(`; ${lowerConnector},`) || 
+                                               lowerText.includes(`.${lowerConnector},`) || 
+                                               lowerText.includes(`. ${lowerConnector},`) || 
+                                               lowerText.includes(`;${lowerConnector},`) ||
+                                               text.startsWith(targetObj.word.charAt(0).toUpperCase() + targetObj.word.slice(1) + ",");
+                    if (!correctlyFormatted) {
+                        grammarScore -= 3;
+                        connectorScore -= 3;
+                        coherenceScore -= 2;
+                        diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Punctuation Warning:</strong> In formal writing, always place a semicolon before and a comma after "${targetObj.word}" when connecting clauses, or start a new sentence with a capital letter followed directly by a comma (e.g., "Sentence. ${targetObj.word.charAt(0).toUpperCase() + targetObj.word.slice(1)}, ...").`);
+                    } else {
+                        diagnosticBullets.push(`✅ <strong class="text-retro-green">Perfect Punctuation:</strong> You isolated "${targetObj.word}" with commas and clauses correctly.`);
+                    }
+                }
+
+                if (targetObj.id === "although") {
+                    if (lowerText.includes("although,")) {
+                        grammarScore -= 3;
+                        connectorScore -= 2;
+                        diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Word order limit:</strong> Avoid placing a comma immediately after "although". Keep the sentence structure moving smoothly.`);
+                    }
+                }
+
+                if (targetObj.id === "because_of") {
+                    // Check if followed by verb markers directly like because of is/are/was
+                    const followingWords = lowerText.split("because of")[1] || "";
+                    if (followingWords.trim().match(/^(is|was|are|were|be|been)\b/)) {
+                        grammarScore -= 4;
+                        clarityScore -= 3;
+                        diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Clauses Check:</strong> "Because of" must precede a noun phrase or gerund. Avoid introducing full verb clauses directly after it (use simple "because" instead).`);
+                    }
+                }
+
+                if (targetObj.id === "unless") {
+                    if (lowerText.includes("unless,")) {
+                        grammarScore -= 2;
+                        diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Grammar flow:</strong> Do not place a comma immediately after "unless" in standard English structures.`);
+                    }
+                }
+            }
+
+            // 3. Basic Punctuation and Capitalization Check (Cambridge Standards)
+            const firstLetter = text.charAt(0);
+            if (firstLetter !== firstLetter.toUpperCase()) {
+                grammarScore -= 2;
+                diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Capitalization Warning:</strong> Always start your sentence with a capital letter ("${firstLetter.toUpperCase()}" instead of "${firstLetter}").`);
+            }
+
+            const lastChar = text.charAt(text.length - 1);
+            if (!['.', '!', '?'].includes(lastChar)) {
+                grammarScore -= 2;
+                diagnosticBullets.push(`💡 <strong class="text-retro-yellow">Punctuation Warning:</strong> End your sentence with a proper punctuation mark (such as a full stop ".").`);
+            }
+
+            // 4. Vocabulary checks for B1 Level enhancement suggestions
+            const lazyVocabularyList = [
+                { word: "bad", suggest: "challenging" },
+                { word: "good", suggest: "excellent" },
+                { word: "nice", suggest: "pleasant" },
+                { word: "happy", suggest: "delighted" },
+                { word: "sad", suggest: "disappointed" }
+            ];
+
+            let vocabImproved = false;
+            lazyVocabularyList.forEach(item => {
+                if (lowerText.includes(item.word)) {
+                    vocabScore -= 2;
+                    vocabImproved = true;
+                    diagnosticBullets.push(`🚀 <strong class="text-retro-cyan">Vocabulary Upgrade:</strong> Consider replacing the simple word "${item.word}" with a more sophisticated option like <strong class="text-retro-green">"${item.suggest}"</strong> to elevate your essay level.`);
+                }
+            });
+
+            if (!vocabImproved) {
+                diagnosticBullets.push(`✅ <strong class="text-retro-green">Vocabulary variety:</strong> Solid vocabulary choices detected. No basic repetitive nouns found.`);
+            }
+
+            // 5. Generate Cambridge score ratings & propose revised version
+            const calculatedTotal = Math.max(1, Math.round((grammarScore + vocabScore + connectorScore + coherenceScore + clarityScore) / 5));
+
+            // Sync score fields
+            document.getElementById('metric-grammar').innerText = `${Math.max(1, grammarScore)}/10`;
+            document.getElementById('metric-vocab').innerText = `${Math.max(1, vocabScore)}/10`;
+            document.getElementById('metric-connector').innerText = `${Math.max(1, connectorScore)}/10`;
+            document.getElementById('metric-coherence').innerText = `${Math.max(1, coherenceScore)}/10`;
+            document.getElementById('metric-clarity').innerText = `${Math.max(1, clarityScore)}/10`;
+
+            document.getElementById('report-overall-score').innerText = `${calculatedTotal} / 10`;
+
+            // Style overall box based on score thresholds
+            const scoreBox = document.getElementById('report-overall-score').parentElement;
+            if (calculatedTotal >= 8) {
+                scoreBox.className = "bg-emerald-950/80 py-2 px-4 border-2 border-retro-green text-center text-retro-green";
+                document.getElementById('report-grade-icon').innerText = "⭐👑⭐";
+                document.getElementById('report-encouragement-tag').innerText = "EXCELLENT JOB! KEEPS YOUR COHESIVE SYSTEM FULLY CHARGED!";
+            } else if (calculatedTotal >= 5) {
+                scoreBox.className = "bg-amber-950/80 py-2 px-4 border-2 border-retro-yellow text-center text-retro-yellow";
+                document.getElementById('report-grade-icon').innerText = "⭐✨";
+                document.getElementById('report-encouragement-tag').innerText = "SOLID ATTEMPT! POLISH RULES AND SUBMIT AGAIN.";
+            } else {
+                scoreBox.className = "bg-rose-950/80 py-2 px-4 border-2 border-retro-pink text-center text-retro-pink";
+                document.getElementById('report-grade-icon').innerText = "❌";
+                document.getElementById('report-encouragement-tag').innerText = "REQUIRES DEBUGGING. PRACTICE CARD RULES TO BOOST SCORE.";
+            }
+
+            // Render Bullet points
+            const feedbackContainer = document.getElementById('report-text-feedback');
+            feedbackContainer.innerHTML = "";
+            diagnosticBullets.forEach(b => {
+                const li = document.createElement('p');
+                li.className = "mb-1";
+                li.innerHTML = b;
+                feedbackContainer.appendChild(li);
+            });
+
+            // Reconstruct a beautiful suggested revised version of the text
+            let polishedText = text;
+            
+            // Fix capital first letter
+            polishedText = polishedText.charAt(0).toUpperCase() + polishedText.slice(1);
+            // Fix punctuation dot
+            if (!['.', '!', '?'].includes(polishedText.charAt(polishedText.length - 1))) {
+                polishedText = polishedText + ".";
+            }
+
+            // Simple replacements for common punctuation bugs
+            if (hasConnector) {
+                if (targetObj.id === "however") {
+                    polishedText = polishedText.replace(/however/i, "however,");
+                    polishedText = polishedText.replace(/; however,,/i, "; however,");
+                    polishedText = polishedText.replace(/, however,/i, "; however,");
+                }
+                if (targetObj.id === "therefore") {
+                    polishedText = polishedText.replace(/therefore/i, "therefore,");
+                    polishedText = polishedText.replace(/; therefore,,/i, "; therefore,");
+                    polishedText = polishedText.replace(/, therefore,/i, "; therefore,");
+                }
+                if (targetObj.id === "in_addition") {
+                    polishedText = polishedText.replace(/in addition/i, "In addition,");
+                }
+                if (targetObj.id === "as_a_result") {
+                    polishedText = polishedText.replace(/as a result/i, "As a result,");
+                }
+            }
+
+            // Replace lazy vocab
+            polishedText = polishedText.replace(/\bbad\b/g, "challenging");
+            polishedText = polishedText.replace(/\bgood\b/g, "excellent");
+
+            document.getElementById('report-proposed-revision').innerText = `"${polishedText}"`;
+
+            // Give some score points
+            gameState.xp += calculatedTotal * 2;
+            gameState.streak = Math.max(1, gameState.streak);
+            saveProgress();
+        }
+    </script>
+</body>
+</html>
